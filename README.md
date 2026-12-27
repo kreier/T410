@@ -1,10 +1,11 @@
 # T410
 
 [![MIT license](https://img.shields.io/github/license/kreier/T410?color=brightgreen)](https://kreier.mit-license.org/)
+[![Release](https://img.shields.io/github/v/release/kreier/T410?color=blue)](https://github.com/kreier/T410/releases)
 
 Project with Raspberry Pi 1B.
 
-<img src="https://raw.githubusercontent.com/kreier/T400/master/pic/T400lite.jpg" width='25%' align='right'>
+<img src="https://raw.githubusercontent.com/kreier/T400/main/docs/T400lite.jpg" width='25%' align='right' alt="T400lite robot car">
 
 ## Status
 
