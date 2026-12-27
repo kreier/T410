@@ -5,15 +5,24 @@
 
 Project with Raspberry Pi 1B.
 
-<img src="https://raw.githubusercontent.com/kreier/T400/main/docs/T400lite.jpg" width='25%' align='right' alt="T400lite robot car">
+<img src="T410_2019.jpg" width="30%" align="right" alt="T410 tracked robot car chassis">
 
 ## Status
 
-This is an initial `0.1.0` snapshot documenting the hardware setup and a lightweight terminal demo. Because the Raspberry Pi 1B only has a single ARMv6 core and limited RAM, modern desktop browsers and heavy graphical stacks struggle on it. The project remains open for future lightweight, headless, or terminal-focused experiments.
+This is an initial `0.1.0` snapshot documenting the hardware setup and a lightweight terminal demo. Because the Raspberry Pi 1B only has a single ARMv6 core (700 MHz) and 512 MB RAM, modern desktop browsers and heavy graphical stacks struggle on it—even though 512 MB is still far more than typical ESP32 boards. The project remains open for future lightweight, headless, or terminal-focused experiments.
 
 ## Hardware
 
-We have a Raspberry Pi 1B from June 2012 with only the 26-pin GPIO header. On it, a 480x320 3.5" display is mounted that needs a special driver (see the Software section). It has only 2 USB 2.0 ports: one for a mouse/keyboard combo and the second for the TP-Link TL-WN725N WiFi dongle.
+We have a Raspberry Pi 1B from June 2012 with the 26-pin GPIO header and **512 MB RAM** (later Pi 1B revision; some earlier 2012 boards had only 256 MB). On it, a 480x320 3.5" display is mounted that needs a special driver (see the Software section). It has only 2 USB 2.0 ports: one for a mouse/keyboard combo and the second for the TP-Link TL-WN725N WiFi dongle.
+
+### Baseline Terminal Metrics
+
+From the `htop` screenshot on the 3.5" display below:
+
+- **CPU:** ~5.9% idle load average `0.05 0.10 0.21` (single-core ARMv6, 700 MHz)
+- **Memory:** ~49.6 MB / 432 MB usable RAM (~11%) at idle in terminal mode (remainder reserved for GPU)
+- **Swap:** 0K / 100.0 MB
+- **Tasks:** 35 tasks, 33 threads (uptime `00:21:00`)
 
 ![Raspberry Pi with 3.5" display](RPi-T410.jpg)
 
@@ -65,7 +74,19 @@ For the 3.5" 480x320 display driver, see the [LCD Wiki 3.5inch RPi Display page]
 python3 software/mandelbrot.py
 ```
 
-By default it renders at `60x28` characters (you can adjust `WIDTH` and `HEIGHT` to fit an `80x25` console).
+By default it renders at `60x28` characters. You can resize it for an `80x25` console using CLI flags:
+
+```sh
+python3 software/mandelbrot.py --width 80 --height 25
+```
+
+### Tests
+
+Run the unit tests and doc-sync check with:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
 
 ## History
 
