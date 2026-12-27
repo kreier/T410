@@ -1,2 +1,14 @@
-# Synology Diskstation
+# macOS / Synology Diskstation
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Jekyll / GitHub Pages
+_site/
+.jekyll-cache/
+.sass-cache/
+docs/_site/
+docs/.jekyll-cache/
+docs/.sass-cache/

@@ -2,29 +2,37 @@
 
 [![MIT license](https://img.shields.io/github/license/kreier/T410?color=brightgreen)](https://kreier.mit-license.org/)
 
-Project with Raspberry Pi 1B
+Project with Raspberry Pi 1B.
 
 <img src="https://raw.githubusercontent.com/kreier/T400/master/pic/T400lite.jpg" width='25%' align='right'>
 
+## Status
+
+This is an initial `0.1.0` snapshot documenting the hardware setup and a lightweight terminal demo. Because the Raspberry Pi 1B only has a single ARMv6 core and limited RAM, modern desktop browsers and heavy graphical stacks struggle on it. The project remains open for future lightweight, headless, or terminal-focused experiments.
+
 ## Hardware
 
-We have a Raspberry Pi 1B from June 2012 with only the 26 pin on the GPIO header. On it a 480x320 3.5" display is mounted that needs a special driver. More on that in the Software section. It has only 2 USB2.0 ports. One for mouse/keyboard combo, the second for the TP-Link TL-WN725N WiFi dongle.
+We have a Raspberry Pi 1B from June 2012 with only the 26-pin GPIO header. On it, a 480x320 3.5" display is mounted that needs a special driver (see the Software section). It has only 2 USB 2.0 ports: one for a mouse/keyboard combo and the second for the TP-Link TL-WN725N WiFi dongle.
 
 ![Raspberry Pi with 3.5" display](docs/RPi-T410.jpg)
 
 ## Software
 
-Download the recent [Raspberry Pi OS](https://www.raspberrypi.org/software/) and install it on a SD card. I assume it is Raspbian Buster.
+Install a lightweight [Raspberry Pi OS](https://www.raspberrypi.com/software/) image (Lite/terminal recommended for the Pi 1B).
 
-### Wifi
+> **Note:** The setup notes below were originally written for Raspbian Buster (now end-of-life) and are kept for historical reference.
 
-The WiFi dongle TP-Link TL-WN725N has the Realtek 8188eu chip on it that has only some old drivers in the repository that don't work. Following the recommendations from [MrEngman](http://downloads.fars-robotics.net/) you should edit the wpa_compliant file with
+### WiFi
 
-``` sh
+The TP-Link TL-WN725N WiFi dongle uses the Realtek `8188eu` chip, which previously required out-of-tree drivers on older kernels. Following [MrEngman's instructions](http://downloads.fars-robotics.net/), you would edit `/etc/wpa_supplicant/wpa_supplicant.conf`:
+
+```sh
 me@rpi:~/ $ sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
 ```
-and enter
-```
+
+and enter:
+
+```text
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 country=GB
@@ -35,31 +43,41 @@ network={
 }
 ```
 
-Check your kernel version with ```uname -a```. Find and download the respective driver from the [fars-robotics.net](http://downloads.fars-robotics.net/wifi-drivers/8188eu-drivers/) website. Then unpack and install the driver:
-``` sh
+Check your kernel version with `uname -a`, download the matching driver from the [fars-robotics.net 8188eu archive](http://downloads.fars-robotics.net/wifi-drivers/8188eu-drivers/), then unpack and install it:
+
+```sh
 me@rpi:~/ $ tar xf 8188eu-your-kernel-version.tar.gz
 me@rpi:~/ $ sudo ./install.sh
 ```
+
 After reboot it should work.
 
 ### Display
 
-For the display you need this driver:
+For the 3.5" 480x320 display driver, see the [LCD Wiki 3.5inch RPi Display page](http://www.lcdwiki.com/3.5inch_RPi_Display).
 
-http://www.lcdwiki.com/3.5inch_RPi_Display
+### Mandelbrot Terminal Demo
+
+[software/mandelbrot.py](software/mandelbrot.py) renders an ASCII Mandelbrot set directly in the terminal using only the Python standard library:
+
+```sh
+python3 software/mandelbrot.py
+```
+
+By default it renders at `60x28` characters (you can adjust `WIDTH` and `HEIGHT` to fit an `80x25` console).
 
 ## History
 
+### Initial release 0.1.0 - 2026/12/27
+
+Cleaned up the repository, fixed the GitHub Pages configuration and broken links, documented the Mandelbrot terminal script, and tagged `v0.1.0` as a baseline for future lightweight Pi 1B work.
+
 ### Reactivated software - 2020/11/17
 
-Download Raspbian OS from scratch. The regular graphical screen would not start, performed some tests on the browser. For example, the octane benchmark performed only 155 points.
+Downloaded Raspberry Pi OS from scratch. The regular graphical screen would not start, and some browser tests were performed. For example, the Octane benchmark scored only 155 points.
 
-### Initial idea
+### Initial idea - 2020/03/03
 
-T410
-2020/03/03
+Initiated in March 2020, this robot car is powered by a Raspberry Pi 1B with a 3.5-inch 480x320 display for 80x25 characters at the terminal. It takes about 40 seconds to boot. Reactivated in November 2020.
 
-Initiated in March 2020, this robot car is powered by a Raspberry Pi 1B with 3.5 inch 480x320 display for 80x25 characters at the terminal. It needs 40 seconds to boot. Reactivated in November 2020.
-
-See [at project aisvn](../aisvn).
-
+Related project: [kreier/aisvn](https://github.com/kreier/aisvn).
